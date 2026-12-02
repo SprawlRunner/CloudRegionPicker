@@ -12,7 +12,7 @@
 | Décrire fournisseur, zone, caractéristiques et latance indicative | En cours |
 | Filtrer et trier les régions selon plusieurs critère | En cours |
 |Comparer deux régions et afficher la source ainsi que la date des données | En cours |
-| Gérer les erreurs de saisie, les données absentes et les erreurs de réseau |
+| Gérer les erreurs de saisie, les données absentes et les erreurs de réseau | En cours |
 
 ## Compilation et exécution
 
@@ -34,3 +34,25 @@ java
 ```text
 Descrption de l'utilisation à venir
 ```
+
+## Captures d'écran
+
+
+<!-- 
+![Menu principal](docs/captures/menu.png)
+![Premier scan](docs/captures/scan.png)
+-->
+
+## Structure du projet
+
+```texte
+Structure du projet à venir
+```
+
+## Feuille de suivir
+
+- **v0.1** - Squelette du projet
+
+## Auteur
+
+> **SprawlRunner** et **pseudo**
