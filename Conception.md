@@ -96,7 +96,11 @@ https://openlibrary.org/search.json?title=<MOTCLE>
 | zone      | zone | String | Filtre et tri |
 | latenceMs | latenceMs | Int | Filtre et tri |
 | nbZone | nbZone | Int | Filtre et tri |
-| prix | nbZone | Int | Filtre et tri |
+| prix | prix | double | Tri et comparaison |
+| servicesCles | servicesCles | List<String> | Caractéristiques |
+| coordonnees | coordonnees | double | Options de region |
+| source | source | String | Affichage |
+| date | date | String | Affichage | 
 
 ---
 
@@ -104,27 +108,34 @@ https://openlibrary.org/search.json?title=<MOTCLE>
 
 Dans l’application nous ne gardons que :
 
-* title
-* author
-* year
-* isbn
+* id, fournisseur, nom, pays, zone, latenceMs, nbZones, prixIndicatif, servicesCles, source, dateDonnees
 
-> Le champ `key` sert uniquement pendant la recherche et n’est pas stocké.
+> Le champ `coordonnées` sert uniquement pendant la recherche et n’est pas stocké.
 
 ---
 
 # 4. Modèle de données local
 
-### Table SQLite : BOOK
+### Table SQLite : Region
 
 | Champ  | Type       | Source                 |
 | ------ | ---------- | ---------------------- |
-| id     | INTEGER PK | interne                |
-| titre  | TEXT       | API.title              |
-| auteur | TEXT       | API.author_name        |
-| annee  | INTEGER    | API.first_publish_year |
-| isbn   | TEXT       | API.isbn               |
-| lu     | INTEGER    | utilisateur            |
+| id | INTEGER PK | JSON.id |
+| fournisseur  | TEXT | JSON.fournisseur |
+| nom | TEXT | JSON.nom |
+| pays | TEXT | JSON.pays |
+| zone | TEXT | JSON.zone |
+| latence_ms | INTEGER | JSON.latenceMs |
+| nb_zone | INTEGER | JSON.nbZone |
+| prix | REAL | JSON.prix |
+| services | TEXT | JSON.servicesCles |
+| date | TEXT | JSON.date |
+
+### Table SQLite : Comparaison
+| id | INTEGER PK | interne |
+| region_a | TEXT | choix utilisateur |
+| region_b | TEXT | choix utilisateur |
+| date_comparaison | TEXT | date systeme du choix |
 
 ---
 
@@ -134,55 +145,52 @@ Dans l’application nous ne gardons que :
 
 | De → Vers                            | Données transmises | Format              |
 | ------------------------------------ | ------------------ | ------------------- |
-| MainActivity → SearchActivity        | aucune             | -                   |
-| SearchActivity → ResultActivity      | motClé             | String              |
-| ResultActivity → BookDetailActivity  | objet Book         | Bundle Serializable |
-| BookDetailActivity → LibraryActivity | id du livre ajouté | int                 |
+| MainActivity → DetailActivity | regionId | String |
+| MainActivity → CompareActivity | regionA, regionB | String |
+| MainActivity → HistoryActivity  | aucune | ------ |
 
 ---
 
 ## 5.2 Détail des Intents
 
-### a) SearchActivity → ResultActivity
+### a) MainActivity → DetailtActivity
 
 ```java
-Intent i = new Intent(this, ResultActivity.class);
-i.putExtra("keyword", searchText);
-startActivity(i);
+Intent versDetail = new Intent(this, DetailActivity.class);
+versDetail.putExtra("regionId", region.getId());
+startActivity(versDetail);
 ```
 
 **Données :**
 
 | Clé     | Type   | Rôle              |
 | ------- | ------ | ----------------- |
-| keyword | String | Mot clé recherché |
+| regionId | String | Id de la région choisi |
 
 ---
 
-### b) ResultActivity → BookDetailActivity
+### b) MainActivity → CompareActivity
 
 ```java
-Intent i = new Intent(this, BookDetailActivity.class);
-i.putExtra("title", title);
-i.putExtra("author", author);
-i.putExtra("year", year);
-i.putExtra("isbn", isbn);
+Intent versComparaison = new Intent(this, CompareActivity.class);
+versComparaison.putExtra("regionA", regionA.getId());
+versComparaison.putExtra("regionB", regionB.getId());
+startActivity(versComparaison);
 ```
 
-| Clé    | Type   |
-| ------ | ------ |
-| title  | String |
-| author | String |
-| year   | int    |
-| isbn   | String |
+| Clé    | Type   | Rôle |
+| ------ | ------ | ------- |
+| regionA  | String | Première région comparée |
+| regionB | String | Deuxième région comparée |
+
 
 ---
 
-### c) BookDetailActivity → LibraryActivity
+### c) MainActivity → HistoryActivity
 
 | Clé | Type | Usage        |
 | --- | ---- | ------------ |
-| id  | int  | Référence BD |
+| aucune  | ------  | ------ |
 
 ---
 
@@ -190,13 +198,13 @@ i.putExtra("isbn", isbn);
 
 ## 6.1 Étapes fonctionnelles
 
-1. L’utilisateur saisit un mot clé
-2. L’application vérifie la connexion réseau
-3. Requête HTTP vers l’API
-4. Réception JSON
-5. Parsing
-6. Transformation en objets `Book`
-7. Affichage dans un RecyclerView
+1. Au lancement l'application lit le fichier JSON
+2. Transforme les données et rempli la base de donnée SQL
+3. Le mainActivity lit les régions et affiche les choix
+4. L'utilisateur filtre et choisi deux régions
+5. Appui sur le bouton de comparaison
+6. Affichage côte à côte des deux régions
+7. Vérification réseau et chargement source publique en option
 
 ---
 
@@ -206,20 +214,20 @@ Pseudo-code :
 
 ```
 Pour chaque élément dans docs :
-   titre  = json["title"]
-   auteur = json["author_name"][0]
-   annee   = json["first_publish_year"]
-   isbn   = json["isbn"][0]
+   id  = json["id"]
+   nom = json["nom"]
+   fournisseur = json["fournisseur"]
+   pays   = json["pays"]
 ```
 
 Ces 4 champs sont transformés en :
 
 ```
 class Book {
-   String titre
-   String auteur
-   int annee
-   String isbn
+   String id
+   String nom
+   String fournisseur
+   String pays
 }
 ```
 
@@ -229,38 +237,9 @@ class Book {
 
 ---
 
-## 7.1 Diagramme de séquence – Recherche API
+## 7.1 Diagramme de séquence
 
 ```
-Utilisateur -> SearchActivity : saisie mot clé
-SearchActivity -> NetworkManager : checkNetwork()
-NetworkManager --> SearchActivity : OK
-
-SearchActivity -> API OpenLibrary : requête HTTP
-API OpenLibrary --> SearchActivity : JSON
-
-SearchActivity -> JSONParser : parse()
-JSONParser --> SearchActivity : List<Book>
-
-SearchActivity -> ResultActivity : Intent + keyword
-ResultActivity -> Adapter : afficher liste
-```
-
----
-
-## 7.2 Diagramme de séquence – Ajout d’un livre
-
-```
-Utilisateur -> ResultActivity : sélection livre
-ResultActivity -> BookDetailActivity : Intent (title,author,year,isbn)
-
-Utilisateur -> BookDetailActivity : bouton "Enregistrer"
-
-BookDetailActivity -> DatabaseHelper : insertBook()
-DatabaseHelper --> BookDetailActivity : id
-
-BookDetailActivity -> LibraryActivity : Intent (id)
-LibraryActivity -> DatabaseHelper : getAllBooks()
 ```
 
 ---
@@ -292,8 +271,8 @@ LibraryActivity -> DatabaseHelper : getAllBooks()
 
 | Situation        | Comportement           |
 | ---------------- | ---------------------- |
-| Pas de réseau    | Message Toast          |
-| API indisponible | “Service indisponible” |
+| JSON absent ou illisible    | Message Erreur          |
+| Champs absent dans le JSON | “Service indisponible” |
 | Champ vide       | Blocage formulaire     |
 | JSON invalide    | Message erreur         |
 
