@@ -272,9 +272,9 @@ class Book {
 | Situation        | Comportement           |
 | ---------------- | ---------------------- |
 | JSON absent ou illisible    | Message Erreur          |
-| Champs absent dans le JSON | “Service indisponible” |
-| Champ vide       | Blocage formulaire     |
-| JSON invalide    | Message erreur         |
+| Champ absent dans le JSON | Valeur par deafut |
+| Moins de deux régions saisies       | Message     |
+| Source publique indisponnible    | Utilisation données locales  |
 
 ---
 
@@ -283,10 +283,9 @@ class Book {
 | Version | Contenu               |
 | ------- | --------------------- |
 | 0.0.1   | Écrans de base        |
-| 0.0.2   | Navigation            |
-| 0.1.0   | Appels API            |
-| 0.2.0   | Parsing JSON          |
-| 0.3.0   | Base SQLite           |
+| 0.0.2   | Base SQL              |
+| 0.1.0   | Activité principale   |
+| 0.2.0   | Comparaison           |
 | 1.0.0   | Application finalisée |
 
 ---
