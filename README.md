@@ -4,6 +4,8 @@
 
 > Ce projet est à but pédagigique
 
+> Le fichier Conception.md détail la conception de l'application, le fichier Guide.md son utilisation
+
 ## Fonctionnalités
 
 | Fonctionnalité | État |
@@ -17,6 +19,7 @@
 ## Compilation et exécution
 
 **Prérequis** : Java 21 ou plus récent
+Sera complèter au fur et à mesure du projet
 
 ```bash
 # Compiler (depuis la racine du dépôt)
@@ -32,7 +35,7 @@ java
 ## Utilisation
 
 ```text
-Descrption de l'utilisation à venir
+Un guide d'utilisation complet sera disponible dans le fichier Guide.md
 ```
 
 ## Captures d'écran
