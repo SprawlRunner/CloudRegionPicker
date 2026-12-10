@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">CloudRegionPicker</string>
+    <string name="titre_comparaison">Comparaison de régions</string>
+    <string name="label_fournisseur">Fournisseur</string>
+    <string name="label_nom">Nom</string>
+    <string name="label_pays">Pays</string>
+    <string name="label_zone">Zone</string>
+    <string name="label_latence">Latence</string>
+    <string name="label_nb_zones">Nb zones</string>
+    <string name="label_prix">Prix</string>
+    <string name="label_services">Services clés</string>
 </resources>
