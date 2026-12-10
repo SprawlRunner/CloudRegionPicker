@@ -1,12 +1,26 @@
 <resources>
     <string name="app_name">CloudRegionPicker</string>
     <string name="titre_comparaison">Comparaison de régions</string>
-    <string name="label_fournisseur">Fournisseur</string>
     <string name="label_nom">Nom</string>
     <string name="label_pays">Pays</string>
-    <string name="label_zone">Zone</string>
-    <string name="label_latence">Latence</string>
-    <string name="label_nb_zones">Nb zones</string>
-    <string name="label_prix">Prix</string>
-    <string name="label_services">Services clés</string>
+    <string name="label_latence_compare">Latence</string>
+    <string name="label_prix">Prix indicatif</string>
+
+    <string name="titre_app">Cloud Region Picker</string>
+    <string name="label_logo">Logo de l\'application</string>
+    <string name="description_app">Comparateur de régions d\'hébergement cloud, filtrez selon vos critères puis sélectionnez deux régions pour les comparer</string>
+    <string name="label_fournisseur">Fournisseur</string>
+    <string name="label_zone">Zone géographique</string>
+    <string name="label_latence">Latence max (ms)</string>
+    <string name="hint_latence_max">30</string>
+    <string name="label_budget">Budget max</string>
+    <string name="hint_budget">10</string>
+    <string name="label_nb_zones">Nombre de zones</string>
+    <string name="hint_nb_zones">3</string>
+    <string name="label_services">Fonctionnalités</string>
+    <string name="service_calcul">Calcul (VM)</string>
+    <string name="service_stockage">Stockage</string>
+    <string name="service_bdd">Base de données</string>
+    <string name="service_serverless">Serverless</string>
+    <string name="btn_comparer">Comparer (0/2)</string>
 </resources>
